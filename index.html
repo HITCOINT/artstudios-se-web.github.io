@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtStudios S.E. | Cuadros & Arte en Aluminio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0b0b0e',
+                            card: '#121218',
+                            blue: '#00d2ff',
+                            magenta: '#ff007f',
+                            red: '#ff2a54',
+                            silver: '#d1d5db'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="relative antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Ambient Glow Effects -->
+    <div class="ambient-glow bg-[#ff007f] w-96 h-96 top-0 left-0"></div>
+    <div class="ambient-glow bg-[#00d2ff] w-[500px] h-[500px] top-40 right-0"></div>
+    <div class="ambient-glow bg-[#ff2a54] w-96 h-96 bottom-1/3 left-1/4"></div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-lg bg-[#0b0b0e]/85 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg p-[1.5px] bg-gradient-to-tr from-[#ff2a54] via-[#d1d5db] to-[#00d2ff] shadow-lg">
+                        <div class="w-full h-full bg-[#0b0b0e] rounded-[7px] flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="aGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#ff2a54"/>
+                                        <stop offset="50%" stop-color="#ff007f"/>
+                                        <stop offset="100%" stop-color="#00d2ff"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M50 12L18 88H33L50 45L67 88H82L50 12Z" fill="url(#aGrad)"/>
+                                <path d="M22 65C40 48 60 72 78 52" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg tracking-wider text-white group-hover:text-[#00d2ff] transition">ArtStudios S.E.</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#00d2ff] font-medium">Cuadros & Arte en Aluminio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                    <a href="#catalogo" class="hover:text-[#00d2ff] transition">Catálogo</a>
+                    <a href="#proceso" class="hover:text-[#ff007f] transition">Proceso</a>
+                    <a href="#pedidos" class="hover:text-white transition">Pedidos</a>
+                    <a href="#contacto" class="hover:text-[#00d2ff] transition">Contacto</a>
+                </nav>
+
+                <!-- Desktop Action Button -->
+                <div class="hidden md:block">
+                    <a href="#" data-whatsapp-picker data-whatsapp-text="Hola ArtStudios S.E., me gustaría cotizar un cuadro en aluminio." class="btn-metallic text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Cotizar Ahora
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#121218] border-b border-white/10 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">Inicio</a>
+            <a href="#catalogo" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">Catálogo</a>
+            <a href="#proceso" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">Proceso</a>
+            <a href="#pedidos" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">Pedidos</a>
+            <a href="#contacto" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">Contacto</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="inicio" class="relative z-10 pt-16 pb-20 lg:pt-24 lg:pb-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-[#00d2ff] mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#ff007f] animate-pulse"></span>
+                    Envíos Nacionales en Venezuela
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    El Arte que <span class="text-gradient-metallic">Brilla</span> en tus Paredes
+                </h1>
+
+                <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    Transformamos tus espacios con <strong class="text-white">cuadros exclusivos sublimados en aluminio metalizado</strong>. Colores vibrantes, efecto tridimensional y durabilidad extrema para hogares, oficinas, setups gamer y locales comerciales.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#catalogo" class="w-full sm:w-auto btn-metallic text-white font-semibold px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                        Ver Catálogo
+                    </a>
+                    <a href="#" data-whatsapp-picker data-whatsapp-text="Hola ArtStudios S.E., me gustaría cotizar un cuadro en aluminio." class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/20 inline-flex items-center justify-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-green-400"></i>
+                        Cotizar por WhatsApp
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <p class="text-2xl font-bold text-white">HD+</p>
+                        <p class="text-xs text-gray-400">Sublimación Pro</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-[#00d2ff]">100%</p>
+                        <p class="text-xs text-gray-400">Aluminio Puro</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-[#ff007f]">A Medida</p>
+                        <p class="text-xs text-gray-400">Diseños Únicos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md sheen-card rounded-2xl p-[3px] bg-gradient-to-tr from-[#ff2a54] via-[#d1d5db] to-[#00d2ff] shadow-2xl shadow-[#00d2ff]/20">
+                    <div class="bg-[#121218] rounded-[13px] overflow-hidden">
+                        <img src="./assets/Edici%C3%B3n%20Limitada/descarga%20(2).jpg" alt="Obra exclusiva de edición limitada ArtStudios S.E." class="w-full aspect-square object-cover opacity-95 hover:scale-105 transition duration-700">
+                        <div class="p-5 bg-gradient-to-t from-[#0b0b0e] via-[#0b0b0e]/90 to-transparent flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-[#ff007f] font-semibold uppercase tracking-wider">Edición Limitada</p>
+                                <p class="text-white font-bold text-lg">Efecto Metálico 3D</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-xs text-gray-200 border border-white/10">60 × 90 cm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Gallery / Catalog Section -->
+    <section id="catalogo" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-[#0e0e13]/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#00d2ff]">Galería Exclusiva</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Catálogo de <span class="text-gradient-metallic">Obras en Aluminio</span></h2>
+                <p class="text-gray-400">Explora nuestras colecciones diseñadas para realzar la iluminación de cualquier ambiente. Haz clic en cotizar para personalizar medidas.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" id="filter-container">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition bg-gradient-to-r from-[#ff007f] to-[#00d2ff] text-white shadow-md">Todos</button>
+                <button data-filter="Abstracto" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">Abstracto</button>
+                <button data-filter="Gamer" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">Gamer</button>
+                <button data-filter="Oficina" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">Oficina</button>
+                <button data-filter="Hogar" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">Hogar</button>
+                <button data-filter="Personalizado" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">Personalizado</button>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- 4. 'Proceso de Creación' 4-Step Section -->
+    <section id="proceso" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff007f]">Calidad Premium</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Nuestro <span class="text-gradient-metallic">Proceso de Creación</span></h2>
+                <p class="text-gray-400">Cada pieza pasa por un riguroso proceso técnico para garantizar profundidad, brillo metálico y máxima resistencia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="border-silver-glow rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-[#00d2ff]/10 border border-[#00d2ff]/30 flex items-center justify-center text-[#00d2ff] mb-5">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Paso 01</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2">Diseño y Edición</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Preparamos y optimizamos cada obra en ultra alta definición para resaltar los contrastes y reflejos sobre el metal.</p>
+                </div>
+
+                <div class="border-silver-glow rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-[#ff007f]/10 border border-[#ff007f]/30 flex items-center justify-center text-[#ff007f] mb-5">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Paso 02</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2">Sublimación en Aluminio</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Fusionamos la tinta a alta temperatura y presión directamente en los poros de la lámina de aluminio de primera calidad.</p>
+                </div>
+
+                <div class="border-silver-glow rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-[#ff2a54]/10 border border-[#ff2a54]/30 flex items-center justify-center text-[#ff2a54] mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Paso 03</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2">Acabado Protector</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Sellado metálico UV resistente al agua, humedad y rayaduras, disponible en acabado Brillante Metálico o Mate Satinado.</p>
+                </div>
+
+                <div class="border-silver-glow rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/30 flex items-center justify-center text-white mb-5">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Paso 04</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2">Envío Nacional</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Embalaje reforzado antigolpes con protección en esquinas y envíos seguros a toda Venezuela (MRW, Zoom, Tealca).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Custom Order & Quote Calculator / Form -->
+    <section id="pedidos" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-[#0e0e13]/70 border-t border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="border-silver-glow rounded-3xl p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#00d2ff]">Personalización</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-3">Cotizador de <span class="text-gradient-metallic">Pedidos a Medida</span></h2>
+                    <p class="text-gray-400 text-sm sm:text-base">Configura las dimensiones, acabado y cantidad de tu cuadro en aluminio para generar tu cotización directa por WhatsApp.</p>
+                </div>
+
+                <form id="quote-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="order-category" class="block text-sm font-medium text-gray-300 mb-2">Estilo / Colección</label>
+                            <select id="order-category" class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00d2ff] transition">
+                                <option value="Abstracto">Abstracto</option>
+                                <option value="Gamer">Gamer / Setup</option>
+                                <option value="Oficina">Oficina / Corporativo</option>
+                                <option value="Hogar">Hogar / Sala</option>
+                                <option value="Personalizado">Diseño Personalizado (Foto / Logo)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="order-size" class="block text-sm font-medium text-gray-300 mb-2">Tamaño del Cuadro</label>
+                            <select id="order-size" class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00d2ff] transition">
+                                <option value="30 x 40 cm">30 × 40 cm (Compacto)</option>
+                                <option value="40 x 60 cm">40 × 60 cm (Mediano)</option>
+                                <option value="60 x 90 cm" selected>60 × 90 cm (Estándar Pro)</option>
+                                <option value="80 x 120 cm">80 × 120 cm (Gran Formato)</option>
+                                <option value="Tríptico 3 piezas">Tríptico (3 piezas combinadas)</option>
+                                <option value="Medida especial">Otra medida personalizada</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="order-finish" class="block text-sm font-medium text-gray-300 mb-2">Acabado del Aluminio</label>
+                            <select id="order-finish" class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff007f] transition">
+                                <option value="Brillante Metálico">Brillante Metálico (Efecto Espejo / Alto Contraste)</option>
+                                <option value="Mate Satinado">Mate Satinado (Antirreflejo Elegante)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="order-qty" class="block text-sm font-medium text-gray-300 mb-2">Cantidad de Piezas</label>
+                            <input type="number" id="order-qty" min="1" value="1" class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff007f] transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-city" class="block text-sm font-medium text-gray-300 mb-2">Ciudad y Estado (para calcular envío en Venezuela)</label>
+                        <input type="text" id="order-city" placeholder="Ej: Caracas, Valencia, Maracaibo..." class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#00d2ff] transition">
+                    </div>
+
+                    <div>
+                        <label for="order-notes" class="block text-sm font-medium text-gray-300 mb-2">Detalles adicionales (opcional)</label>
+                        <textarea id="order-notes" rows="3" placeholder="Cuéntanos si deseas usar una foto propia, logo o una medida exacta..." class="w-full bg-[#0b0b0e] border border-white/15 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#00d2ff] transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full btn-metallic text-white font-bold py-4 rounded-xl inline-flex items-center justify-center gap-2 shadow-lg text-base">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        Enviar Cotización por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact & Footer -->
+    <footer id="contacto" class="relative z-10 bg-[#08080a] border-t border-white/10 pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+                <div>
+                    <h3 class="text-xl font-bold text-white tracking-wider">ArtStudios S.E.</h3>
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#00d2ff] mt-1 mb-4">Cuadros & Arte en Aluminio</p>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Arte moderno sublimado en aluminio de alta definición. Brillo, elegancia y durabilidad extrema con envíos seguros a toda Venezuela.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-[#00d2ff] transition">Inicio</a></li>
+                        <li><a href="#catalogo" class="hover:text-[#00d2ff] transition">Catálogo de Obras</a></li>
+                        <li><a href="#proceso" class="hover:text-[#ff007f] transition">Proceso de Creación</a></li>
+                        <li><a href="#pedidos" class="hover:text-[#ff007f] transition">Pedidos a Medida</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Conecta con Nosotros</h4>
+                    <div class="flex flex-col space-y-3 text-sm text-gray-400">
+                        <a href="https://wa.me/584120319819" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#00d2ff] transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            584120319819
+                        </a>
+                        <a href="https://wa.me/584123920672" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#00d2ff] transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            584123920672
+                        </a>
+                        <a href="https://instagram.com/artstudio.s.e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#ff007f] transition">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            Instagram: @artstudio.s.e
+                        </a>
+                        <a href="https://tiktok.com/@artstudio.s.e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#00d2ff] transition">
+                            <i data-lucide="music-2" class="w-4 h-4"></i>
+                            TikTok: @artstudio.s.e
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center text-xs text-gray-500">
+                &copy; 2026 ArtStudios S.E. — Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <div id="whatsapp-picker" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 px-4" role="dialog" aria-modal="true" aria-labelledby="whatsapp-picker-title">
+        <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#121218] p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 id="whatsapp-picker-title" class="text-xl font-bold text-white">Elige un WhatsApp</h2>
+                    <p class="mt-1 text-sm text-gray-400">Selecciona con cuál número deseas cotizar.</p>
+                </div>
+                <button id="whatsapp-picker-close" type="button" class="rounded-lg p-2 text-gray-400 hover:bg-white/10 hover:text-white" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="mt-6 grid gap-3">
+                <a id="whatsapp-option-1" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-green-400/30 bg-green-400/10 px-4 py-3 text-center font-semibold text-white hover:bg-green-400/20 transition">WhatsApp 584120319819</a>
+                <a id="whatsapp-option-2" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-green-400/30 bg-green-400/10 px-4 py-3 text-center font-semibold text-white hover:bg-green-400/20 transition">WhatsApp 584123920672</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
